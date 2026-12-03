@@ -1,0 +1,96 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f7f7f7;
+    font-family: "Times New Roman", Times, serif;
+    padding: 24px;
+}
+
+.company-card {
+    width: 100%;
+    max-width: 820px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.company-card h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #C2185B;
+    text-align: center;
+    margin: 0 0 22px 0;
+}
+
+
+.two-col-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.left-col .rose-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.section-badge {
+    font-family: "Times New Roman", Times, serif;
+    display: inline-block;
+    background-color: #FFC0CB;
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+}
+
+.square-list,
+.circle-list {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    line-height: 1.9;
+    padding-left: 24px;
+    margin-bottom: 18px;
+}
+
+.square-list {
+    list-style-type: square;
+}
+
+.circle-list {
+    list-style-type: circle;
+}
+
+.copyright {
+    font-family: "Times New Roman", Times, serif;
+    color: #0000EE;
+    text-decoration: underline;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 22px;
+}
+
+@media (max-width: 640px) {
+    .two-col-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-col .rose-img {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+}
