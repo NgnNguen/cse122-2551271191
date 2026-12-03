@@ -1,0 +1,164 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e9eef3;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111111;
+}
+
+.portal-wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+.top-banner {
+    background-color: #ffffff;
+    padding: 16px 20px;
+    border-bottom: 2px solid #1668C1;
+}
+
+.top-banner h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1668C1;
+}
+
+.portal-body {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: #f4f7fa;
+    padding: 16px 14px;
+    border-right: 1px solid #e1e8f0;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #5c687a;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.nav-list ul {
+    list-style: none;
+}
+
+.nav-list li {
+    margin-bottom: 8px;
+}
+
+.nav-list a {
+    color: #1668C1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-list a:hover {
+    text-decoration: underline;
+}
+
+.content-area {
+    padding: 16px 20px 24px 20px;
+    background-color: #ffffff;
+}
+
+.section-block {
+    margin-bottom: 20px;
+}
+
+.section-block:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    background-color: #1668C1;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 0;
+    margin-bottom: 10px;
+}
+
+.news-row {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.news-img {
+    width: 135px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.news-text {
+    flex: 1;
+}
+
+.news-text h3 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1668C1;
+    margin-bottom: 4px;
+}
+
+.news-text p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #111111;
+    font-weight: 400;
+}
+
+.top-link {
+    text-align: right;
+    margin-top: 6px;
+}
+
+.top-link a {
+    font-size: 12px;
+    color: #1668C1;
+    text-decoration: none;
+}
+
+.top-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    .portal-body {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #e1e8f0;
+    }
+
+    .news-row {
+        flex-direction: column;
+    }
+
+    .news-img {
+        width: 135px;
+        height: auto;
+    }
+}
