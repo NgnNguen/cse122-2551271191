@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ với chúng tôi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <article class="contact-card">
+        <header class="form-header">
+            <h1>Liên hệ với chúng tôi</h1>
+            <p>Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+        </header>
+
+        <form class="contact-form" action="#" method="post">
+            <div class="two-col-row">
+                <div class="field-group">
+                    <label for="full-name">Họ và tên</label>
+                    <input type="text" id="full-name" name="full_name" placeholder="Nhập họ và tên" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+                </div>
+            </div>
+
+            <div class="two-col-row">
+                <div class="field-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" name="phone" placeholder="09xx xxx xxx">
+                </div>
+
+                <div class="field-group">
+                    <label for="topic">Chủ đề</label>
+                    <select id="topic" name="topic">
+                        <option value="khoa-hoc">Hỏi về khoá học</option>
+                        <option value="ho-tro-ky-thuat">Hỗ trợ kỹ thuật</option>
+                        <option value="khac">Khác</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="message">Nội dung</label>
+                <textarea id="message" name="message" rows="4" placeholder="Nhập nội dung cần hỗ trợ..."></textarea>
+            </div>
+
+            <div class="checkbox-row">
+                <span class="checkbox-slot">
+                    <input type="checkbox" id="agree-reply" name="agree_reply" checked required>
+                </span>
+                <label for="agree-reply">Tôi đồng ý nhận email phản hồi.</label>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn-submit">Gửi liên hệ</button>
+                <button type="reset" class="btn-reset">Nhập lại</button>
+            </div>
+        </form>
+    </article>
+</body>
+</html>
