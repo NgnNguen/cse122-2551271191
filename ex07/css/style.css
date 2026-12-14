@@ -1,138 +1,105 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #e6eaed;
     font-family: Arial, Helvetica, sans-serif;
-    padding: 24px;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+    color: #333333;
 }
 
-.promo-box {
-    width: 100%;
-    max-width: 860px;
-    background-color: #FFFFFF;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
+/* Khung chứa toàn bộ trang */
+.container {
+    width: 860px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.main-header {
+/* Dải tiêu đề chính */
+.header-main {
     background-color: #C8102E;
     color: #FFFFFF;
-    padding: 14px;
     text-align: center;
-}
-
-.main-header h1 {
-    font-size: 26px;
+    padding: 18px 10px;
+    font-size: 24px;
     font-weight: bold;
+    margin: 0;
 }
 
-.sub-banner {
+/* Dải tiêu đề phụ */
+.header-sub {
     background-color: #FBE3E8;
     color: #C8102E;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 7px;
     text-align: center;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
 }
 
-.promo-content {
-    padding: 20px 24px 28px 24px;
+/* Phần thân bài */
+.content {
+    padding: 22px 26px 32px 26px;
 }
 
-.top-grid {
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr;
-    gap: 24px;
-    align-items: stretch;
-}
-
-.vertical-divider {
-    background-color: #D0D7DE;
-    width: 1px;
-}
-
-.info-col {
-    font-size: 15px;
-    line-height: 1.5;
-    color: #222222;
-}
-
-.info-col::after {
+.content::after {
     content: "";
-    display: block;
+    display: table;
     clear: both;
 }
 
+/* Cột trái: phía trên để trống + vạch chia dọc, phía dưới là Cách thức nhận giải */
+.col-left {
+    float: left;
+    width: 47%;
+    box-sizing: border-box;
+}
+
+.left-spacer {
+    height: 295px;
+    border-right: 1px solid #dcdcdc;
+    margin-right: 14px;
+}
+
+.prize-box {
+    padding-right: 16px;
+}
+
+/* Cột phải: ảnh ở góc phải trên + 2 mục đầu */
+.col-right {
+    float: left;
+    width: 53%;
+    box-sizing: border-box;
+    padding-left: 14px;
+}
+
+/* Ảnh sản phẩm nổi góc phải trên */
 .product-img {
     float: right;
-    width: 175px;
+    width: 195px;
     height: auto;
-    margin: 0 0 10px 14px;
+    margin-left: 14px;
+    margin-bottom: 8px;
 }
 
-.item-heading {
+/* Tiêu đề các mục */
+h3.section-title {
+    color: #C8102E;
     font-size: 15px;
     font-weight: bold;
-    color: #C8102E;
-    margin-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 8px;
 }
 
-.bullet-list,
-.circle-list {
-    padding-left: 22px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: #222222;
-    margin-bottom: 14px;
+/* Danh sách nội dung */
+ul {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 20px;
+    line-height: 1.48;
+    font-size: 13.5px;
 }
 
-.bullet-list {
-    list-style-type: disc;
-}
-
-.circle-list {
-    list-style-type: circle;
-    margin-bottom: 0;
-}
-
-.bullet-list li,
-.circle-list li {
-    margin-bottom: 6px;
-}
-
-.bullet-list li:last-child,
-.circle-list li:last-child {
-    margin-bottom: 0;
-}
-
-.bottom-section {
-    width: calc(50% - 12px);
-    margin-top: 14px;
-}
-
-@media (max-width: 720px) {
-    .top-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .empty-col,
-    .vertical-divider {
-        display: none;
-    }
-
-    .product-img {
-        width: 140px;
-    }
-
-    .bottom-section {
-        width: 100%;
-    }
+li {
+    margin-bottom: 5px;
 }
