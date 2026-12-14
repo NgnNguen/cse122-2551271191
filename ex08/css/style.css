@@ -4,161 +4,144 @@ html {
 
 * {
     box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333333;
+    background-color: #f4f6f9;
+}
+
+/* Bố cục 2 cột: Sidebar 210px + Nội dung chính 1fr */
+.portal-layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    min-height: 100vh;
+    max-width: 1120px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Menu dọc bên trái */
+.sidebar {
+    background-color: #eef3f8;
+    border-right: 1px solid #d5dfe9;
+    padding: 18px 14px;
+}
+
+.sidebar-title {
+    margin: 0 0 12px 0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #5a6b7c;
+}
+
+.nav-list {
+    list-style: none;
     margin: 0;
     padding: 0;
 }
 
-body {
-    background-color: #e9eef3;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #111111;
-}
-
-.portal-wrapper {
-    max-width: 980px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-}
-
-.top-banner {
-    background-color: #ffffff;
-    padding: 16px 20px;
-    border-bottom: 2px solid #1668C1;
-}
-
-.top-banner h1 {
-    font-size: 24px;
-    font-weight: bold;
-    color: #1668C1;
-}
-
-.portal-body {
-    display: grid;
-    grid-template-columns: 210px 1fr;
-    min-height: 100vh;
-}
-
-.sidebar {
-    background-color: #f4f7fa;
-    padding: 16px 14px;
-    border-right: 1px solid #e1e8f0;
-}
-
-.sidebar-label {
-    font-size: 11px;
-    font-weight: bold;
-    color: #5c687a;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-}
-
-.nav-list ul {
-    list-style: none;
-}
-
 .nav-list li {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .nav-list a {
-    color: #1668C1;
+    display: block;
+    padding: 7px 10px;
+    border-radius: 4px;
     text-decoration: none;
-    font-size: 14px;
+    color: #1668C1;
+    font-weight: 500;
 }
 
 .nav-list a:hover {
+    background-color: #dce8f5;
+    color: #0e4c91;
+}
+
+/* Vùng nội dung chính */
+.main-content {
+    padding: 20px 24px 32px 24px;
+}
+
+.page-heading {
+    margin: 0 0 18px 0;
+    font-size: 22px;
+    color: #1668C1;
+}
+
+/* Chuyên mục */
+.category-section {
+    margin-bottom: 28px;
+}
+
+.category-banner {
+    background-color: #1668C1;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 4px;
+    margin: 0 0 14px 0;
+}
+
+/* Lưới bài viết: nội dung trái + ảnh thu nhỏ 140px phải */
+.article-item {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e6ecf2;
+}
+
+.article-title {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+}
+
+.article-title a {
+    color: #1668C1;
+    text-decoration: none;
+}
+
+.article-title a:hover {
     text-decoration: underline;
 }
 
-.content-area {
-    padding: 16px 20px 24px 20px;
-    background-color: #ffffff;
+.article-summary {
+    margin: 0;
+    color: #333333;
 }
 
-.section-block {
-    margin-bottom: 20px;
+.article-thumb {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
 }
 
-.section-block:last-child {
-    margin-bottom: 0;
-}
-
-.section-title {
-    background-color: #1668C1;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 6px 10px;
-    border-radius: 0;
-    margin-bottom: 10px;
-}
-
-.news-row {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.news-img {
-    width: 135px;
-    height: auto;
-    flex-shrink: 0;
-}
-
-.news-text {
-    flex: 1;
-}
-
-.news-text h3 {
-    font-size: 14px;
-    font-weight: bold;
-    color: #1668C1;
-    margin-bottom: 4px;
-}
-
-.news-text p {
-    font-size: 13px;
-    line-height: 1.45;
-    color: #111111;
-    font-weight: 400;
-}
-
-.top-link {
+/* Liên kết về đầu trang */
+.back-to-top-wrap {
     text-align: right;
     margin-top: 6px;
 }
 
-.top-link a {
-    font-size: 12px;
+.back-to-top {
+    font-size: 13px;
     color: #1668C1;
     text-decoration: none;
 }
 
-.top-link a:hover {
+.back-to-top:hover {
     text-decoration: underline;
-}
-
-@media (max-width: 720px) {
-    .portal-body {
-        grid-template-columns: 1fr;
-    }
-
-    .sidebar {
-        border-right: none;
-        border-bottom: 1px solid #e1e8f0;
-    }
-
-    .news-row {
-        flex-direction: column;
-    }
-
-    .news-img {
-        width: 135px;
-        height: auto;
-    }
 }
