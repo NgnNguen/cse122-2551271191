@@ -1,0 +1,80 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.thu-vien {
+    max-width: 1020px;
+    margin: 0 auto;
+}
+
+.tieu-de {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.tieu-de h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.tieu-de p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.o-anh {
+    position: relative;
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    background-color: #1e293b;
+}
+
+.o-anh img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.o-anh:hover img {
+    transform: scale(1.12);
+}
+
+.lop-phu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 14px 12px 14px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .luoi-anh {
+        grid-template-columns: 1fr;
+    }
+}
