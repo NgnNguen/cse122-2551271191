@@ -1,0 +1,118 @@
+:root {
+    --nen: #ffffff;
+    --chu: #0f172a;
+    --the: #f1f5f9;
+    --vien: #e2e8f0;
+    --nhan: #2563eb;
+    --cong-gat-nen: #cbd5e1;
+}
+
+body.toi {
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --the: #1e293b;
+    --vien: #334155;
+    --nhan: #60a5fa;
+    --cong-gat-nen: #4da3ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--nen);
+    color: var(--chu);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.trang-chu {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.thanh-dau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.thanh-dau h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.cong-gat {
+    position: relative;
+    width: 64px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--cong-gat-nen);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease;
+}
+
+.cham-tron {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+body.toi .cham-tron {
+    transform: translateX(32px);
+}
+
+.danh-sach-the {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.the {
+    background-color: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 12px;
+    padding: 18px 22px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.the h2 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--nhan);
+    transition: color 0.3s ease;
+}
+
+.the p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.the code {
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-size: 0.95em;
+}
+
+.trang-thai {
+    margin: 18px 0 0 0;
+    font-size: 15px;
+    opacity: 0.9;
+}
