@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng thí nghiệm hiệu ứng ảnh – CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+    <svg class="svg-filters" aria-hidden="true" width="0" height="0">
+        <defs>
+            <filter id="song">
+                <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="2" result="turbulence" />
+                <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="16" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="phong-thi-nghiem">
+        <section class="khung-anh" aria-label="Khung trưng bày ảnh">
+            <img id="anh-mau" class="hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng">
+            <p class="chu-anh-kim">Special For You</p>
+        </section>
+
+        <nav class="thanh-nut" aria-label="Bảng chọn hiệu ứng ảnh">
+            <button type="button" class="nut-hieu-ung active" data-effect="gray">Gray</button>
+            <button type="button" class="nut-hieu-ung" data-effect="xray">Xray</button>
+            <button type="button" class="nut-hieu-ung" data-effect="invert">Invert</button>
+            <button type="button" class="nut-hieu-ung" data-effect="fliph">FlipH</button>
+            <button type="button" class="nut-hieu-ung" data-effect="flipv">FlipV</button>
+            <button type="button" class="nut-hieu-ung" data-effect="glow">Glow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="shadow">Shadow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="bold-shadow">Bold Shadow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="dropshadow">DropShadow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="blur">Blur</button>
+            <button type="button" class="nut-hieu-ung" data-effect="wave">Wave</button>
+            <button type="button" class="nut-hieu-ung" data-effect="mask">Mask</button>
+            <button type="button" class="nut-hieu-ung" data-effect="alpha">Alpha</button>
+        </nav>
+    </main>
+
+    <script>
+        const buttons = document.querySelectorAll(".nut-hieu-ung");
+        const img = document.getElementById("anh-mau");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                buttons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const effect = btn.dataset.effect;
+                img.className = `hieu-ung-${effect}`;
+            });
+        });
+    </script>
+</body>
+</html>

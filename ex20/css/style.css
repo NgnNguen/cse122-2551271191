@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 16px;
+    background-color: #0b0e11;
+    color: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.svg-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.phong-thi-nghiem {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.khung-anh {
+    background-color: #1c2226;
+    border-radius: 12px;
+    padding: 28px 36px;
+    min-width: 300px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.khung-anh img {
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease, mask-image 0.35s ease, -webkit-mask-image 0.35s ease;
+}
+
+.chu-anh-kim {
+    margin: 0;
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #b8860b, #ffd54f, #f5b041, #ffe082, #c99700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.thanh-nut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 760px;
+}
+
+.nut-hieu-ung {
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background-color: #262e34;
+    color: #f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nut-hieu-ung:hover {
+    background-color: #323c44;
+}
+
+.nut-hieu-ung.active {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* 13 hiệu ứng ảnh */
+.hieu-ung-gray {
+    filter: grayscale(1);
+}
+
+.hieu-ung-xray {
+    filter: grayscale(1) invert(1) contrast(1.35);
+}
+
+.hieu-ung-invert {
+    filter: invert(1);
+}
+
+.hieu-ung-fliph {
+    transform: scaleX(-1);
+}
+
+.hieu-ung-flipv {
+    transform: scaleY(-1);
+}
+
+.hieu-ung-glow {
+    filter: drop-shadow(0 0 12px rgba(255, 213, 79, 0.85)) brightness(1.08);
+}
+
+.hieu-ung-shadow {
+    filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.65));
+}
+
+.hieu-ung-bold-shadow {
+    filter: drop-shadow(8px 10px 14px rgba(0, 0, 0, 0.92));
+}
+
+.hieu-ung-dropshadow {
+    filter: drop-shadow(0 10px 18px rgba(13, 110, 253, 0.55));
+}
+
+.hieu-ung-blur {
+    filter: blur(4px);
+}
+
+.hieu-ung-wave {
+    filter: url(#song);
+}
+
+.hieu-ung-mask {
+    -webkit-mask-image: radial-gradient(circle, #000 55%, rgba(0, 0, 0, 0.15) 95%);
+    mask-image: radial-gradient(circle, #000 55%, rgba(0, 0, 0, 0.15) 95%);
+}
+
+.hieu-ung-alpha {
+    opacity: 0.45;
+}
