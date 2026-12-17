@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17.5px;
+    line-height: 1.6;
+    color: #222;
+    background-color: #fffdf9;
+    margin: 0;
+    padding: 24px 16px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #E65100;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.25;
+    margin: 0 0 20px 0;
+}
+
+h1 span {
+    display: block;
+    font-size: 0.6em;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.cot-bai {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+}
+
+.cot-bai p {
+    margin: 0 0 16px 0;
+    text-align: justify;
+}
+
+.cot-bai p:last-child {
+    margin-bottom: 0;
+}
+
+.cot-bai p:first-of-type::first-letter {
+    float: left;
+    color: #E65100;
+    font-size: 3.4rem;
+    font-weight: bold;
+    line-height: 0.85;
+    padding-right: 10px;
+    padding-top: 4px;
+}
+
+.hinh-anh img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.huong-vi {
+    border: 2px solid #2E7D32;
+    background-color: #f4fbf4;
+    border-radius: 8px;
+    padding: 16px 24px;
+}
+
+.huong-vi h2 {
+    color: #2E7D32;
+    font-style: italic;
+    font-size: 1.25rem;
+    margin: 0 0 12px 0;
+}
+
+.huong-vi ul {
+    columns: 2;
+    column-gap: 32px;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.huong-vi li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+}
