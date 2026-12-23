@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bài 15: Ứng dụng Máy tính bỏ túi đơn giản — bàn phím lưới 4 cột × 5 hàng, hỗ trợ chuột, bàn phím và tính biểu thức toán học an toàn.">
+  <title>Bài 15 — Ứng dụng Máy tính bỏ túi đơn giản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang">
+    <h1 class="tieu-de-an">Bài 15 — Ứng dụng Máy tính bỏ túi đơn giản</h1>
+
+    <div class="maytinh" id="may-tinh">
+      <div class="man-hinh" role="group" aria-label="Màn hình hiển thị">
+        <p class="phep-tinh" id="phep-tinh" aria-live="off"></p>
+        <p class="ket-qua" id="ket-qua" role="status" aria-live="polite" aria-atomic="true">0</p>
+      </div>
+
+      <div class="ban-phim" id="ban-phim" role="group" aria-label="Bàn phím máy tính">
+        <button type="button" class="nut nut-xoa" data-gia-tri="C" aria-label="Xóa sạch màn hình">C</button>
+        <button type="button" class="nut nut-toan-tu" data-gia-tri="()" aria-label="Dấu ngoặc đơn">( )</button>
+        <button type="button" class="nut nut-toan-tu" data-gia-tri="%" aria-label="Phần trăm hoặc chia lấy dư">%</button>
+        <button type="button" class="nut nut-toan-tu" data-gia-tri="/" aria-label="Chia">÷</button>
+
+        <button type="button" class="nut nut-so" data-gia-tri="7">7</button>
+        <button type="button" class="nut nut-so" data-gia-tri="8">8</button>
+        <button type="button" class="nut nut-so" data-gia-tri="9">9</button>
+        <button type="button" class="nut nut-toan-tu" data-gia-tri="*" aria-label="Nhân">×</button>
+
+        <button type="button" class="nut nut-so" data-gia-tri="4">4</button>
+        <button type="button" class="nut nut-so" data-gia-tri="5">5</button>
+        <button type="button" class="nut nut-so" data-gia-tri="6">6</button>
+        <button type="button" class="nut nut-toan-tu" data-gia-tri="-" aria-label="Trừ">−</button>
+
+        <button type="button" class="nut nut-so" data-gia-tri="1">1</button>
+        <button type="button" class="nut nut-so" data-gia-tri="2">2</button>
+        <button type="button" class="nut nut-so" data-gia-tri="3">3</button>
+        <button type="button" class="nut nut-toan-tu" data-gia-tri="+" aria-label="Cộng">+</button>
+
+        <button type="button" class="nut nut-so nut-rong" data-gia-tri="0">0</button>
+        <button type="button" class="nut nut-so" data-gia-tri="." aria-label="Dấu chấm thập phân">.</button>
+        <button type="button" class="nut nut-bang" data-gia-tri="=" aria-label="Tính kết quả">=</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
