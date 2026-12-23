@@ -225,4 +225,381 @@
     return String(lamTron);
   }
 
+  /* ============================================================
+     HIỂN THỊ
+     ============================================================ */
+
+  // Chuyển biểu thức nội bộ thành dạng thân thiện: "12+8*3" -> "12 + 8 × 3"
+  function hienThiPhepTinh(chuoi) {
+    if (!chuoi) return "";
+
+    let ketQua = "";
+    for (let i = 0; i < chuoi.length; i++) {
+      const kyTu = chuoi[i];
+      const truoc = chuoi[i - 1];
+      const sau = chuoi[i + 1];
+      const laDauVao = i === 0 || truoc === "(" || "+-*/%".indexOf(truoc) !== -1;
+
+      if ((kyTu === "+" || kyTu === "-") && (truoc === "e" || truoc === "E")) {
+        ketQua += kyTu; // dấu trong phần mũ của số khoa học (1e+21)
+      } else if (kyTu === "*") {
+        ketQua += " × ";
+      } else if (kyTu === "/") {
+        ketQua += " ÷ ";
+      } else if (kyTu === "+") {
+        ketQua += laDauVao ? "+" : " + ";
+      } else if (kyTu === "-") {
+        ketQua += laDauVao ? "−" : " − ";
+      } else if (kyTu === "%") {
+        const laModulo = sau !== undefined && (laChuSo(sau) || sau === "(");
+        ketQua += laModulo ? " % " : "%";
+      } else if (kyTu === "(") {
+        ketQua += "(";
+      } else if (kyTu === ")") {
+        ketQua += ") ";
+      } else {
+        ketQua += kyTu;
+      }
+    }
+
+    return ketQua.replace(/\s+/g, " ").trim();
+  }
+
+  // Tạo biểu thức hợp lệ để xem trước kết quả khi người dùng đang nhập
+  function taoBieuThucXemTruoc(chuoi) {
+    let ungVien = catDuoiKhongHople(chuoi);
+    if (ungVien === "") return "";
+
+    const thieu = demNgoacMo(ungVien);
+    if (thieu > 0) ungVien += ")".repeat(thieu);
+    return ungVien;
+  }
+
+  function hienThiLoi(thongBao) {
+    elKetQua.textContent = thongBao;
+    elKetQua.classList.add("loi");
+    elKetQua.scrollLeft = 0;
+  }
+
+  function capNhatHienThi() {
+    elKetQua.classList.remove("loi");
+
+    if (daTinh) {
+      elPhepTinh.textContent = hienThiPhepTinh(bieuThuc) + " =";
+      elKetQua.textContent = ketQuaCuoi;
+    } else {
+      elPhepTinh.textContent = hienThiPhepTinh(bieuThuc);
+
+      const ungVien = taoBieuThucXemTruoc(bieuThuc);
+      if (ungVien === "") {
+        elKetQua.textContent = "0";
+      } else {
+        try {
+          elKetQua.textContent = dinhDangSo(tinhBieuThuc(ungVien));
+        } catch (loi) {
+          if (loi instanceof LoiBieuThuc) {
+            hienThiLoi(loi.message);
+          } else {
+            throw loi;
+          }
+        }
+      }
+    }
+
+    // Cuộn tới cuối để luôn thấy phần mới nhập của biểu thức / kết quả dài
+    elPhepTinh.scrollLeft = elPhepTinh.scrollWidth;
+    if (!elKetQua.classList.contains("loi")) {
+      elKetQua.scrollLeft = elKetQua.scrollWidth;
+    }
+  }
+
+  /* ============================================================
+     XỬ LÝ NHẬP LIỆU
+     ============================================================ */
+
+  function batDauMoi() {
+    bieuThuc = "";
+    daTinh = false;
+    ketQuaCuoi = null;
+  }
+
+  // Chuỗi chữ số / dấu chấm của số đang nhập ở cuối biểu thức
+  function laySoDangNhap() {
+    let i = bieuThuc.length - 1;
+    while (i >= 0 && (laChuSo(bieuThuc[i]) || bieuThuc[i] === ".")) i--;
+    return bieuThuc.slice(i + 1);
+  }
+
+  // Ký tự cuối có phải dấu âm / dương một ngôi (đầu biểu thức, sau "(" hoặc sau toán tử)?
+  function dangODauToanTuMotNgoi() {
+    if (bieuThuc.length === 0) return false;
+    const cuoi = layKyTuCuoi(bieuThuc);
+    if (cuoi !== "-" && cuoi !== "+") return false;
+    const truoc = bieuThuc[bieuThuc.length - 2];
+    return truoc === undefined || truoc === "(" || laToanTu(truoc);
+  }
+
+  function themChuSo(chuSo) {
+    if (daTinh) batDauMoi();
+
+    const cuoi = layKyTuCuoi(bieuThuc);
+    if (cuoi === ")") return; // không hỗ trợ nhân ngầm sau dấu ")"
+
+    const soHienTai = laySoDangNhap();
+    if (soHienTai === "0") {
+      if (chuSo === "0") return; // tránh "00"
+      bieuThuc = bieuThuc.slice(0, -1) + chuSo; // thay "0" đứng đầu bằng chữ số mới
+    } else {
+      bieuThuc += chuSo;
+    }
+    capNhatHienThi();
+  }
+
+  function themDauCham() {
+    if (daTinh) batDauMoi();
+
+    const cuoi = layKyTuCuoi(bieuThuc);
+    if (cuoi === ")" || cuoi === "%") return;
+
+    const soHienTai = laySoDangNhap();
+    if (soHienTai.indexOf(".") !== -1) return; // mỗi số chỉ có một dấu chấm
+
+    bieuThuc += soHienTai === "" ? "0." : ".";
+    capNhatHienThi();
+  }
+
+  function themToanTu(toanTu) {
+    if (daTinh) {
+      // Sau "=": bấm toán tử sẽ tiếp tục tính từ kết quả vừa có
+      if (ketQuaCuoi === null) return;
+      bieuThuc = ketQuaCuoi;
+      daTinh = false;
+    }
+
+    const cuoi = layKyTuCuoi(bieuThuc);
+
+    if (bieuThuc === "") {
+      if (toanTu === "-") bieuThuc = "-"; // bắt đầu số âm
+      capNhatHienThi();
+      return;
+    }
+
+    if (cuoi === "(") {
+      if (toanTu === "-") bieuThuc += "-"; // số âm trong ngoặc: (-5)
+      capNhatHienThi();
+      return;
+    }
+
+    if (laToanTu(cuoi)) {
+      // "%" đứng cuối biểu thức là phần trăm hậu tố (50%) => nối tiếp toán tử mới
+      if (cuoi === "%") {
+        bieuThuc += toanTu;
+        capNhatHienThi();
+        return;
+      }
+      if (dangODauToanTuMotNgoi()) {
+        capNhatHienThi();
+        return; // giữ nguyên dấu âm / dương đang nhập
+      }
+      bieuThuc = bieuThuc.slice(0, -1) + toanTu; // thay toán tử vừa bấm
+      capNhatHienThi();
+      return;
+    }
+
+    if (cuoi === ".") {
+      bieuThuc = bieuThuc.slice(0, -1); // bỏ dấu chấm dở dang trước khi thêm toán tử
+    }
+
+    bieuThuc += toanTu;
+    capNhatHienThi();
+  }
+
+  function themNgoacMo() {
+    if (daTinh) batDauMoi();
+
+    const cuoi = layKyTuCuoi(bieuThuc);
+    if (bieuThuc === "" || laToanTu(cuoi) || cuoi === "(") {
+      bieuThuc += "(";
+      capNhatHienThi();
+    }
+  }
+
+  function themNgoacDong() {
+    if (daTinh) return;
+
+    const cuoi = layKyTuCuoi(bieuThuc);
+    if (demNgoacMo(bieuThuc) <= 0) return;
+
+    if (laChuSo(cuoi) || cuoi === ")" || cuoi === "%" || cuoi === ".") {
+      if (cuoi === ".") bieuThuc = bieuThuc.slice(0, -1); // bỏ dấu chấm dở dang
+      bieuThuc += ")";
+      capNhatHienThi();
+    }
+  }
+
+  // Nút "( )" thông minh: tự mở hoặc đóng ngoặc tùy ngữ cảnh
+  function themNgoacDon() {
+    if (daTinh) batDauMoi();
+
+    const cuoi = layKyTuCuoi(bieuThuc);
+    const dangSauToanHang = bieuThuc !== "" && (laChuSo(cuoi) || cuoi === ")" || cuoi === "%" || cuoi === ".");
+
+    if (dangSauToanHang) {
+      if (demNgoacMo(bieuThuc) > 0) themNgoacDong();
+      return;
+    }
+
+    // Đầu biểu thức hoặc sau toán tử / dấu "(": mở ngoặc mới
+    bieuThuc += "(";
+    capNhatHienThi();
+  }
+
+  function xoaHet() {
+    batDauMoi();
+    capNhatHienThi();
+  }
+
+  function xoaMotKyTu() {
+    if (bieuThuc === "") return;
+
+    if (daTinh) {
+      // Sau "=": quay lại trạng thái đang nhập để sửa biểu thức
+      daTinh = false;
+      ketQuaCuoi = null;
+    }
+
+    bieuThuc = bieuThuc.slice(0, -1);
+    capNhatHienThi();
+  }
+
+  function tinhKetQua() {
+    if (daTinh) return; // tránh bấm "=" nhiều lần
+
+    const ungVien = catDuoiKhongHople(bieuThuc);
+    if (ungVien === "") {
+      capNhatHienThi();
+      return;
+    }
+
+    // Tự động đóng các ngoặc còn thiếu ở cuối biểu thức
+    let bieuThucDayDu = ungVien;
+    const thieu = demNgoacMo(bieuThucDayDu);
+    if (thieu > 0) bieuThucDayDu += ")".repeat(thieu);
+
+    try {
+      const giaTri = tinhBieuThuc(bieuThucDayDu);
+      bieuThuc = bieuThucDayDu;
+      ketQuaCuoi = dinhDangSo(giaTri);
+      daTinh = true;
+      capNhatHienThi();
+    } catch (loi) {
+      if (loi instanceof LoiBieuThuc) {
+        elPhepTinh.textContent = hienThiPhepTinh(bieuThuc);
+        elPhepTinh.scrollLeft = elPhepTinh.scrollWidth;
+        hienThiLoi(loi.message);
+      } else {
+        throw loi;
+      }
+    }
+  }
+
+  // Điều phối một giá trị nút bấm (dùng chung cho chuột và bàn phím)
+  function xuLyGiaTri(giaTri) {
+    if (giaTri === "C") {
+      xoaHet();
+    } else if (giaTri === "=") {
+      tinhKetQua();
+    } else if (giaTri === "()") {
+      themNgoacDon();
+    } else if (laChuSo(giaTri)) {
+      themChuSo(giaTri);
+    } else if (giaTri === ".") {
+      themDauCham();
+    } else if (laToanTu(giaTri)) {
+      themToanTu(giaTri);
+    }
+  }
+
+  /* ============================================================
+     SỰ KIỆN CHUỘT / CHẠM (event delegation trên bàn phím)
+     ============================================================ */
+  banPhim.addEventListener("click", function (suKien) {
+    const nut = suKien.target.closest("button[data-gia-tri]");
+    if (!nut) return;
+    xuLyGiaTri(nut.dataset.giaTri);
+  });
+
+  /* ============================================================
+     SỰ KIỆN BÀN PHÍM
+     ============================================================ */
+  const BANG_PHIM = {
+    "*": "*",
+    "x": "*",
+    "X": "*",
+    ",": ".",
+    "Enter": "=",
+    "=": "=",
+    "(": "()",
+    ")": "()",
+    "Escape": "C",
+    "Delete": "C",
+    "c": "C",
+    "C": "C"
+  };
+
+  // Nháy sáng nút tương ứng trên màn hình khi gõ phím
+  function nhayNut(phim) {
+    const giaTri = BANG_PHIM[phim] || phim;
+    const nut = banPhim.querySelector('button[data-gia-tri="' + giaTri + '"]');
+    if (!nut) return;
+
+    nut.classList.add("dang-nhan");
+    window.setTimeout(function () {
+      nut.classList.remove("dang-nhan");
+    }, 120);
+  }
+
+  document.addEventListener("keydown", function (suKien) {
+    // Bỏ qua tổ hợp phím tắt của trình duyệt / hệ điều hành (Ctrl+C, Cmd+V, Alt+...)
+    if (suKien.ctrlKey || suKien.metaKey || suKien.altKey) return;
+
+    const phim = suKien.key;
+    let daXuLy = true;
+
+    if (laChuSo(phim)) {
+      themChuSo(phim);
+    } else if (phim === "." || phim === ",") {
+      themDauCham();
+    } else if (phim === "+") {
+      themToanTu("+");
+    } else if (phim === "-") {
+      themToanTu("-");
+    } else if (phim === "*" || phim === "x" || phim === "X") {
+      themToanTu("*");
+    } else if (phim === "/") {
+      themToanTu("/");
+    } else if (phim === "%") {
+      themToanTu("%");
+    } else if (phim === "(") {
+      themNgoacMo();
+    } else if (phim === ")") {
+      themNgoacDong();
+    } else if (phim === "Enter" || phim === "=") {
+      tinhKetQua();
+    } else if (phim === "Backspace") {
+      xoaMotKyTu();
+    } else if (phim === "Delete" || phim === "Escape" || phim === "c" || phim === "C") {
+      xoaHet();
+    } else {
+      daXuLy = false;
+    }
+
+    if (daXuLy) {
+      suKien.preventDefault();
+      nhayNut(phim);
+    }
+  });
+
+  /* ---------- Khởi động ---------- */
+  capNhatHienThi();
 })();
