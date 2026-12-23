@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bài 12: Ứng dụng in lịch tờ theo Ngày – Tháng – Năm, hiển thị thứ trong tuần và lời chào theo buổi.">
+  <title>Bài 12 — Ứng dụng In lịch vạn niên</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-bai">
+    <h1 class="tieu-de-an">Bài 12 — Ứng dụng In lịch vạn niên</h1>
+
+    <section class="tolich" id="ketqua" aria-label="Tờ lịch" aria-live="polite">
+      <div class="nam">2026</div>
+      <div class="thang">Tháng 12</div>
+      <div class="ngay">24</div>
+      <div class="thu">Thứ hai</div>
+    </section>
+
+    <p class="chao" id="loi-chao">Chào buổi sáng!</p>
+
+    <form id="formlich" novalidate>
+      <div class="nhom-nhap">
+        <label for="ngay">Ngày</label>
+        <input type="number" id="ngay" name="ngay" min="1" max="31" step="1" inputmode="numeric" value="24" required>
+      </div>
+      <div class="nhom-nhap">
+        <label for="thang">Tháng</label>
+        <input type="number" id="thang" name="thang" min="1" max="12" step="1" inputmode="numeric" value="12" required>
+      </div>
+      <div class="nhom-nhap">
+        <label for="nam">Năm</label>
+        <input type="number" id="nam" name="nam" min="1" max="9999" step="1" inputmode="numeric" value="2026" required>
+      </div>
+      <button type="submit" class="nut-in">In lịch</button>
+    </form>
+
+    <p class="thong-bao" id="thong-bao" role="alert" hidden></p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
