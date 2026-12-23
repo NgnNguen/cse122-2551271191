@@ -31,7 +31,7 @@ ex12/
 ├── js/
 │   └── script.js       # Toàn bộ JavaScript xử lý in lịch và lời chào
 ├── images/
-│   └── Nen.gif         # Ảnh nền lặp (placeholder tự tạo, có thể thay bằng ảnh của đề)
+│   └── Nen.gif         # Ảnh nền họa tiết sóng nước (tài nguyên của đề)
 └── README.md           # Tài liệu bài làm
 ```
 
@@ -50,7 +50,7 @@ ex12/
 ## 4. Ghi chú về giao diện & responsive
 
 - Khung chính rộng tối đa `420px`, nền trắng trong mờ `rgba(255, 255, 255, 0.94)`, bo góc 10px, đổ bóng.
-- Ảnh nền `images/Nen.gif` lặp lại trên nền trang. Do đề gốc cung cấp sẵn `Anh/Bai12/Nen.gif`, bản này dùng một ảnh GIF họa tiết nhẹ tự tạo cùng tên để trang hiển thị đầy đủ; khi có tệp gốc chỉ cần **thay thế** `ex12/images/Nen.gif`.
+- Ảnh nền `images/Nen.gif` (kích thước 121×121 px) là tệp gốc của đề, được lặp lại trên toàn trang để tạo hiệu ứng sóng nước nhẹ nhàng phía sau khung lịch.
 - Màu sắc khai báo trong `:root` của `css/style.css`:
   - Đỏ nhấn: `--mau-do: #c62828`
   - Xanh dương: `--mau-xanh: #1565c0`
