@@ -98,3 +98,338 @@ body {
   border-radius: var(--bo-goc-ung-dung);
   box-shadow: var(--bong-ung-dung);
 }
+
+/* ---------- Dải tiêu đề tím ---------- */
+.phan-dau {
+  padding: 18px 24px;
+  color: var(--mau-trang);
+  background-color: var(--mau-tim);
+  background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.9) 0%, rgba(109, 40, 217, 0) 70%);
+}
+
+.phan-dau h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+  color: var(--mau-trang);
+}
+
+.phan-dau p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ede9fe;
+}
+
+/* ---------- Thanh nhập công việc mới ---------- */
+.thanh-nhap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  background-color: var(--mau-trang);
+  border-bottom: 1px solid #f1edff;
+}
+
+.o-nhap {
+  flex: 1 1 160px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--mau-chu);
+  background-color: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: var(--bo-goc-o);
+  outline: none;
+  transition: border-color var(--thoi-gian-chuyen), box-shadow var(--thoi-gian-chuyen);
+}
+
+.o-nhap::placeholder {
+  color: #4b5563;
+  opacity: 1;
+}
+
+.o-nhap:hover {
+  border-color: #d1d5db;
+}
+
+.o-nhap:focus {
+  border-color: var(--mau-tim-sang);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+}
+
+.o-nhap.loi {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  animation: lac 0.28s ease;
+}
+
+.nut-them {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 24px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mau-trang);
+  background-color: var(--mau-tim);
+  background-image: linear-gradient(135deg, #7c3aed 0%, #6d28d9 75%);
+  border: 0;
+  border-radius: var(--bo-goc-o);
+  box-shadow: var(--bong-nut-them);
+  cursor: pointer;
+  transition: filter var(--thoi-gian-chuyen), transform 0.1s ease, box-shadow var(--thoi-gian-chuyen);
+}
+
+.nut-them:hover {
+  filter: brightness(1.08);
+}
+
+.nut-them:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 8px rgba(109, 40, 217, 0.28);
+}
+
+.nut-them:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, 0.35);
+  outline-offset: 2px;
+}
+
+/* Thông báo lỗi khi bỏ trống ô nhập */
+.thong-bao {
+  flex: 1 0 100%;
+  margin: -2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mau-loi);
+}
+
+.thong-bao[hidden] {
+  display: none;
+}
+
+/* ---------- Danh sách công việc ---------- */
+.danh-sach {
+  margin: 0;
+  padding: 2px 22px 0;
+  list-style: none;
+}
+
+.viec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--mau-vien-duoi);
+  cursor: pointer;
+  transition: background-color var(--thoi-gian-chuyen);
+}
+
+.viec:hover {
+  background-color: rgba(109, 40, 217, 0.025);
+}
+
+/* Ô đánh dấu vuông bo góc */
+.o-kiem {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background-color: var(--mau-trang);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  border: 2px solid var(--mau-tim-sang);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color var(--thoi-gian-chuyen), border-color var(--thoi-gian-chuyen), box-shadow var(--thoi-gian-chuyen);
+}
+
+.o-kiem:hover {
+  border-color: var(--mau-tim);
+}
+
+.o-kiem:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28);
+}
+
+.o-kiem:checked,
+.viec.done .o-kiem {
+  background-color: var(--mau-tim);
+  border-color: var(--mau-tim);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+
+/* Tên công việc */
+.ten-viec {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--mau-chu);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color var(--thoi-gian-chuyen);
+}
+
+.viec.done .ten-viec {
+  color: var(--mau-xam-done);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Nút xoá công việc */
+.nut-xoa {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--mau-xoa-chu);
+  background-color: var(--mau-xoa-nen);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--thoi-gian-chuyen), transform 0.1s ease;
+}
+
+.nut-xoa:hover {
+  background-color: var(--mau-xoa-nen-hover);
+}
+
+.nut-xoa:active {
+  transform: translateY(1px);
+}
+
+.nut-xoa:focus-visible {
+  outline: 2px solid var(--mau-xoa-chu);
+  outline-offset: 2px;
+}
+
+/* Hiệu ứng khi thêm việc mới */
+.viec.moi {
+  animation: xuat-hien 0.22s ease-out;
+}
+
+/* ---------- Trạng thái danh sách trống ---------- */
+.trong {
+  margin: 0;
+  padding: 26px 22px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mau-chu-phu);
+  text-align: center;
+}
+
+.trong[hidden] {
+  display: none;
+}
+
+/* ---------- Chân danh sách ---------- */
+.chan-trang {
+  margin: 0;
+  padding: 14px 22px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mau-chu-phu);
+  background-color: #fcfbff;
+  border-top: 1px solid #f3f0ff;
+}
+
+/* ---------- Hoạt ảnh ---------- */
+@keyframes xuat-hien {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lac {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .phan-dau {
+    padding: 16px 18px;
+  }
+
+  .phan-dau h1 {
+    font-size: 20px;
+  }
+
+  .thanh-nhap {
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .nut-them {
+    padding: 0 18px;
+  }
+
+  .danh-sach {
+    padding: 2px 16px 0;
+  }
+
+  .trong {
+    padding: 24px 16px;
+  }
+
+  .chan-trang {
+    padding: 13px 16px 15px;
+  }
+}
+
+@media (max-height: 560px) {
+  body {
+    align-items: flex-start;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nut-them:active,
+  .nut-xoa:active {
+    transform: none;
+  }
+}
