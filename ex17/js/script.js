@@ -125,4 +125,101 @@
     xacNhan: kiemTraXacNhan
   };
 
+  /* ============================================================
+     HIỂN THỊ PHẢN HỒI
+     ============================================================ */
+
+  // Gán trạng thái ok / loi cho ô nhập và dòng thông báo bên dưới
+  function capNhatGiaoDien(truong, ketQua) {
+    const o = truong.o;
+    const tb = truong.tb;
+
+    o.classList.toggle("ok", ketQua.hopLe);
+    o.classList.toggle("loi", !ketQua.hopLe);
+    o.setAttribute("aria-invalid", String(!ketQua.hopLe));
+
+    tb.classList.toggle("ok", ketQua.hopLe);
+    tb.classList.toggle("loi", !ketQua.hopLe);
+    tb.textContent = ketQua.hopLe ? "✓ Hợp lệ" : "✗ " + ketQua.thongBao;
+  }
+
+  // Kiểm tra một trường theo giá trị hiện tại, cập nhật giao diện và trả về hợp lệ hay không
+  function capNhatTruong(key) {
+    const truong = cacTruong[key];
+    const ketQua = boKiemTra[key](truong.o.value);
+
+    capNhatGiaoDien(truong, ketQua);
+    daKiemTra[key] = true;
+    return ketQua.hopLe;
+  }
+
+  function anThongBaoThanhCong() {
+    if (thongBaoThanhCong.hidden) return;
+    thongBaoThanhCong.hidden = true;
+    thongBaoThanhCong.textContent = "";
+  }
+
+  function hienThongBaoThanhCong() {
+    thongBaoThanhCong.textContent = "✓ Đăng ký thành công! Thông tin đã vượt qua kiểm tra.";
+    thongBaoThanhCong.hidden = false;
+  }
+
+  /* ============================================================
+     XỬ LÝ SỰ KIỆN
+     ============================================================ */
+
+  // Kiểm tra toàn bộ biểu mẫu khi bấm Đăng ký hoặc nhấn Enter
+  function xuLyDangKy() {
+    anThongBaoThanhCong();
+
+    let oDauTienLoi = null;
+
+    thuTuTruong.forEach(function (key) {
+      const hopLe = capNhatTruong(key);
+      if (!hopLe && !oDauTienLoi) {
+        oDauTienLoi = cacTruong[key].o;
+      }
+    });
+
+    if (oDauTienLoi) {
+      oDauTienLoi.focus();
+      return;
+    }
+
+    hienThongBaoThanhCong();
+  }
+
+  // Kiểm tra ngay khi người dùng gõ hoặc sửa từng ô
+  thuTuTruong.forEach(function (key) {
+    cacTruong[key].o.addEventListener("input", function () {
+      anThongBaoThanhCong();
+      capNhatTruong(key);
+
+      // Sửa mật khẩu thì kiểm tra lại luôn ô xác nhận (nếu ô đó đã được kiểm tra)
+      if (key === "matKhau" && daKiemTra.xacNhan) {
+        capNhatTruong("xacNhan");
+      }
+    });
+  });
+
+  formDangKy.addEventListener("submit", function (suKien) {
+    suKien.preventDefault(); // chặn tải lại trang, tự kiểm tra bằng JavaScript
+    xuLyDangKy();
+  });
+
+  // Dự phòng khi trang được xem trong khung bị sandbox chặn gửi biểu mẫu:
+  // xử lý trực tiếp cú bấm nút Đăng ký và phím Enter, tránh gửi trùng.
+  nutDangKy.addEventListener("click", function (suKien) {
+    suKien.preventDefault();
+    xuLyDangKy();
+  });
+
+  formDangKy.addEventListener("keydown", function (suKien) {
+    const dangONhap = suKien.target && suKien.target.matches("input");
+
+    if (dangONhap && suKien.key === "Enter" && !suKien.isComposing && suKien.keyCode !== 229) {
+      suKien.preventDefault();
+      xuLyDangKy();
+    }
+  });
 })();
