@@ -1,0 +1,100 @@
+/* ============================================================
+   Bài 16 — Ứng dụng Quản lý danh sách việc cần làm (Todo List)
+   Toàn bộ giao diện: nền trang, khung ứng dụng, dải tiêu đề tím,
+   thanh nhập liệu, danh sách công việc, chân trang và responsive
+   ============================================================ */
+
+:root {
+  /* Bảng màu chính */
+  --mau-tim: #6d28d9;
+  --mau-tim-sang: #7c3aed;
+  --mau-tim-nhat: #ede9fe;
+  --mau-trang: #ffffff;
+
+  /* Màu chữ */
+  --mau-chu: #1f2937;
+  --mau-chu-phu: #6b7280;
+  --mau-xam-done: #9ca3af;
+
+  /* Màu viền & nền */
+  --mau-vien: #e5e7eb;
+  --mau-nen-page: #f4f1fb;
+  --mau-vien-duoi: #ede9fe;
+
+  /* Nút xoá & thông báo lỗi */
+  --mau-xoa-nen: #fde2e2;
+  --mau-xoa-nen-hover: #fbd5d5;
+  --mau-xoa-chu: #b91c1c;
+  --mau-loi: #b91c1c;
+
+  /* Kiểu chữ */
+  --phong-chu: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Kích thước & bố cục */
+  --rong-ung-dung: 600px;
+  --bo-goc-ung-dung: 12px;
+  --bo-goc-o: 8px;
+
+  /* Hiệu ứng */
+  --bong-ung-dung: 0 14px 34px rgba(0, 0, 0, 0.1);
+  --bong-nut-them: 0 6px 14px rgba(109, 40, 217, 0.28);
+  --thoi-gian-chuyen: 0.15s ease;
+}
+
+/* ---------- Nền trang & khung chính ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: var(--phong-chu);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mau-chu);
+  background-color: var(--mau-nen-page);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, #f8f6ff 0%, #efeafb 100%);
+  background-attachment: fixed;
+}
+
+.trang {
+  width: 100%;
+  max-width: var(--rong-ung-dung);
+}
+
+/* Chỉ dành cho trình đọc màn hình */
+.chi-doc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Khung ứng dụng ---------- */
+.ung-dung {
+  width: 100%;
+  max-width: var(--rong-ung-dung);
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: var(--mau-trang);
+  border-radius: var(--bo-goc-ung-dung);
+  box-shadow: var(--bong-ung-dung);
+}
