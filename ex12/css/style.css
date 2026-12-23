@@ -87,3 +87,253 @@ body {
   border: 0;
 }
 
+/* ---------- Tờ lịch bloc ---------- */
+.tolich {
+  border: 1px solid var(--vien-lich);
+  border-radius: var(--bo-goc-lich);
+  background: var(--nen-trang);
+  padding: 10px 12px 12px;
+  text-align: center;
+  box-shadow: var(--bong-lich);
+}
+
+.tolich .nam {
+  color: var(--mau-do);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tolich .thang {
+  color: var(--mau-xanh);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tolich .ngay {
+  color: var(--mau-do);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 2px 0 2px;
+  letter-spacing: 0.5px;
+}
+
+.tolich .thu {
+  color: var(--mau-xanh);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---------- Dòng lời chào ---------- */
+.chao {
+  margin: 16px 0;
+  color: var(--mau-do);
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.4;
+  min-height: 1.4em;
+}
+
+/* ---------- Biểu mẫu tra cứu ---------- */
+#formlich {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--vien-bieu-mau);
+  border-radius: var(--bo-goc-bieu-mau);
+  background: var(--nen-trang);
+}
+
+.nhom-nhap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nhom-nhap label {
+  font-family: var(--phong-chu-dieu-khien);
+  font-size: 15px;
+  color: var(--mau-chu);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.nhom-nhap input {
+  width: 100%;
+  max-width: 78px;
+  height: 30px;
+  padding: 2px 8px;
+  font-family: var(--phong-chu-dieu-khien);
+  font-size: 15px;
+  color: var(--mau-chu);
+  background: var(--nen-trang);
+  border: 1px solid var(--vien-o-nhap);
+  border-radius: var(--bo-goc-o-nhap);
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ẩn mũi tên tăng/giảm của ô nhập số để giống tờ lịch giấy */
+.nhom-nhap input::-webkit-outer-spin-button,
+.nhom-nhap input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.nhom-nhap input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.nhom-nhap input:focus {
+  outline: none;
+  border-color: var(--mau-xanh);
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.18);
+}
+
+.nut-in {
+  flex: 0 0 auto;
+  width: 62px;
+  min-height: 52px;
+  padding: 6px 8px;
+  font-family: var(--phong-chu-dieu-khien);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  background: var(--nen-nut);
+  border: none;
+  border-radius: var(--bo-goc-nut);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.nut-in:hover {
+  background: var(--nen-nut-hover);
+}
+
+.nut-in:active {
+  transform: translateY(1px);
+}
+
+.nut-in:focus-visible {
+  outline: 3px solid var(--mau-xanh);
+  outline-offset: 2px;
+}
+
+/* ---------- Thông báo lỗi (chỉ hiện khi dữ liệu nhập không hợp lệ) ---------- */
+.thong-bao {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  font-family: var(--phong-chu-dieu-khien);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b71c1c;
+  background: var(--nen-loi);
+  border: 1px solid #ef9a9a;
+  border-radius: var(--bo-goc-o-nhap);
+  text-align: center;
+}
+
+.thong-bao[hidden] {
+  display: none;
+}
+
+/* Hiệu ứng đổi lịch nhẹ nhàng */
+@keyframes nhayLich {
+  0% {
+    transform: scale(0.98);
+  }
+  60% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tolich.cap-nhat {
+  animation: nhayLich 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tolich.cap-nhat {
+    animation: none;
+  }
+
+  .nut-in,
+  .nhom-nhap input {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 460px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .khung-bai {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .tolich {
+    padding: 8px 10px 10px;
+  }
+
+  .tolich .ngay {
+    font-size: 44px;
+  }
+
+  .tolich .thang,
+  .tolich .thu {
+    font-size: 16px;
+  }
+
+  .chao {
+    margin: 12px 0;
+    font-size: 16px;
+  }
+
+  #formlich {
+    flex-wrap: wrap;
+    gap: 10px 8px;
+    padding: 10px;
+  }
+
+  .nhom-nhap {
+    flex: 1 1 84px;
+  }
+
+  .nhom-nhap input {
+    max-width: none;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .nut-in {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 320px) {
+  .nhom-nhap {
+    flex-basis: 72px;
+  }
+
+  .tolich .ngay {
+    font-size: 40px;
+  }
+}
