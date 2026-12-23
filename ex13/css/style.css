@@ -73,3 +73,96 @@ body {
   border: 0;
 }
 
+/* ---------- Khung đồng hồ LED nền đen ---------- */
+.dong-ho {
+  width: 100%;
+  min-height: var(--cao-dong-ho);
+  padding: 32px clamp(18px, 5.6vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--khoang-cach-so);
+  background-color: var(--mau-den);
+  border-radius: var(--bo-goc-lon);
+  box-shadow: var(--bong-dong-ho);
+  overflow: hidden;
+}
+
+.nhom-so {
+  display: flex;
+  align-items: center;
+  gap: var(--khoang-cach-so);
+}
+
+.chu-so,
+.hai-cham {
+  display: block;
+  width: var(--rong-chu-so);
+  height: auto;
+  flex: 0 0 auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Dấu hai chấm nhấp nháy theo nhịp giây */
+.hai-cham {
+  transition: opacity 0.12s linear;
+}
+
+.hai-cham.an {
+  opacity: 0.12;
+}
+
+/* ---------- Thẻ lời chào ---------- */
+.loi-chao {
+  width: 88%;
+  margin: clamp(40px, 9vw, 76px) auto 0;
+  padding: clamp(22px, 3.8vw, 30px) clamp(16px, 4vw, 28px);
+  font-family: var(--phong-chu);
+  font-size: clamp(28px, 9.6vw, 74px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: var(--mau-do);
+  background-color: var(--mau-trang);
+  border-radius: var(--bo-goc-lon);
+  box-shadow: var(--bong-the-chao);
+  text-align: center;
+  text-wrap: balance;
+  transition: color var(--thoi-gian-chuyen);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 460px) {
+  .khung-bai {
+    padding-bottom: 32px;
+  }
+
+  .dong-ho {
+    padding: 22px 14px;
+  }
+
+  .loi-chao {
+    width: 90%;
+    margin-top: 32px;
+    padding: 20px 14px;
+    letter-spacing: 0.2px;
+  }
+}
+
+@media (max-width: 320px) {
+  .dong-ho {
+    padding: 18px 10px;
+  }
+
+  .loi-chao {
+    width: 94%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hai-cham,
+  .loi-chao {
+    transition: none;
+  }
+}
