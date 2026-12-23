@@ -1,0 +1,89 @@
+/* ============================================================
+   Bài 12 — Ứng dụng In lịch vạn niên
+   Toàn bộ giao diện: khung nổi, tờ lịch bloc, lời chào, biểu mẫu
+   ============================================================ */
+
+:root {
+  /* Bảng màu chính */
+  --mau-do: #c62828;
+  --mau-xanh: #1565c0;
+  --mau-xanh-dam: #0d47a1;
+  --mau-chu: #212121;
+  --mau-chu-phu: #555555;
+
+  /* Nền & viền */
+  --nen-trang: #ffffff;
+  --nen-khung: rgba(255, 255, 255, 0.94);
+  --nen-nut: #4a6572;
+  --nen-nut-hover: #3b5360;
+  --nen-loi: #fff1f1;
+  --vien-lich: #cccccc;
+  --vien-o-nhap: #bbbbbb;
+  --vien-bieu-mau: #1565c0;
+
+  /* Hiệu ứng & bo góc */
+  --bo-goc-khung: 10px;
+  --bo-goc-lich: 6px;
+  --bo-goc-bieu-mau: 8px;
+  --bo-goc-o-nhap: 4px;
+  --bo-goc-nut: 5px;
+  --bong-khung: 0 6px 24px rgba(0, 0, 0, 0.18);
+  --bong-lich: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  /* Kiểu chữ */
+  --phong-chu: "Times New Roman", Times, Georgia, serif;
+  --phong-chu-dieu-khien: Arial, Helvetica, sans-serif;
+
+  /* Khoảng cách */
+  --khoang-cach: 16px;
+  --rong-khung: 420px;
+}
+
+/* ---------- Nền trang & khung chính ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: var(--phong-chu);
+  color: var(--mau-chu);
+  background-color: #eef2f7;
+  background-image: url("../images/Nen.gif");
+  background-repeat: repeat;
+  background-size: 96px 96px;
+}
+
+.khung-bai {
+  width: var(--rong-khung);
+  max-width: 100%;
+  margin: auto 0;
+  padding: 18px;
+  background: var(--nen-khung);
+  border-radius: var(--bo-goc-khung);
+  box-shadow: var(--bong-khung);
+}
+
+.tieu-de-an {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
