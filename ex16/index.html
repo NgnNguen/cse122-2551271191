@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bài 16: Ứng dụng Quản lý danh sách việc cần làm (Todo List) — thêm, xoá, đánh dấu hoàn thành và tự động đếm số việc chưa hoàn thành bằng JavaScript.">
+  <title>Bài 16 — Danh sách việc cần làm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang">
+    <article class="ung-dung" aria-labelledby="tieu-de-ung-dung">
+      <header class="phan-dau">
+        <h1 id="tieu-de-ung-dung">Danh sách việc cần làm</h1>
+        <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+      </header>
+
+      <form class="thanh-nhap" id="thanh-nhap" novalidate>
+        <label class="chi-doc" for="o-cong-viec">Tên công việc mới</label>
+        <input
+          class="o-nhap"
+          id="o-cong-viec"
+          name="cong-viec"
+          type="text"
+          placeholder="Hoàn thành bài tập Lập trình Web"
+          maxlength="120"
+          autocomplete="off"
+          aria-describedby="thong-bao"
+        >
+        <button class="nut-them" id="nut-them" type="submit">Thêm</button>
+        <p class="thong-bao" id="thong-bao" role="alert" hidden></p>
+      </form>
+
+      <p class="trong" id="trong" hidden>Chưa có công việc nào. Hãy thêm việc đầu tiên ở phía trên nhé!</p>
+      <ul class="danh-sach" id="danh-sach" aria-label="Danh sách công việc"></ul>
+
+      <footer class="chan-trang" id="chan-trang" aria-live="polite">Còn <span id="so-viec-chua-xong">0</span> việc chưa hoàn thành</footer>
+    </article>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
