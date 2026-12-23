@@ -1,0 +1,109 @@
+/* ============================================================
+   Bài 17 — Kiểm tra dữ liệu biểu mẫu đăng ký tài khoản (Form Validation)
+   Toàn bộ giao diện: nền trang kem cam, khung biểu mẫu, ô nhập với
+   trạng thái lỗi / hợp lệ, thông báo dưới từng ô, nút Đăng ký, responsive
+   ============================================================ */
+
+:root {
+  /* Màu nền & khung */
+  --mau-nen-trang: #fff7ed;
+  --mau-the: #ffffff;
+  --mau-vien-the: #fed7aa;
+
+  /* Màu thương hiệu */
+  --mau-chinh: #c2410c;
+  --mau-chinh-hover: #9a3412;
+
+  /* Màu chữ */
+  --mau-chu: #1f2937;
+  --mau-chu-dam: #111827;
+  --mau-chu-phu: #6b7280;
+  --mau-placeholder: #9ca3af;
+
+  /* Viền ô nhập */
+  --mau-vien-o: #d1d5db;
+  --mau-vien-o-hover: #b8bdc7;
+  --mau-vien-focus: #fb923c;
+
+  /* Trạng thái lỗi */
+  --mau-loi: #dc2626;
+  --mau-loi-nen: #fef2f2;
+
+  /* Trạng thái hợp lệ / thành công */
+  --mau-ok: #16a34a;
+  --mau-ok-nen: #f0fdf4;
+  --mau-ok-vien: #bbf7d0;
+  --mau-thanh-cong-chu: #166534;
+
+  /* Kiểu chữ */
+  --phong-chu: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Kích thước & bo góc */
+  --rong-the: 560px;
+  --bo-goc-the: 12px;
+  --bo-goc-o: 8px;
+  --cao-o: 46px;
+
+  /* Hiệu ứng */
+  --bong-the: 0 12px 32px rgba(124, 45, 18, 0.08);
+  --bong-nut: 0 6px 14px rgba(194, 65, 12, 0.22);
+  --thoi-gian-chuyen: 0.16s ease;
+}
+
+/* ---------- Nền trang & khung chính ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  font-family: var(--phong-chu);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mau-chu);
+  background-color: var(--mau-nen-trang);
+}
+
+.trang {
+  width: 100%;
+  max-width: var(--rong-the);
+}
+
+/* ---------- Khung biểu mẫu ---------- */
+.thedk {
+  width: 100%;
+  max-width: var(--rong-the);
+  margin: 0 auto;
+  padding: 24px;
+  background-color: var(--mau-the);
+  border: 1px solid var(--mau-vien-the);
+  border-radius: var(--bo-goc-the);
+  box-shadow: var(--bong-the);
+}
+
+/* ---------- Tiêu đề & mô tả ---------- */
+.tieu-de {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mau-chinh);
+}
+
+.mo-ta {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mau-chu-phu);
+}
