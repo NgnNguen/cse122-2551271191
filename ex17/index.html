@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bài 17: Kiểm tra dữ liệu biểu mẫu đăng ký tài khoản bằng JavaScript — kiểm tra họ tên, email, mật khẩu và xác nhận mật khẩu với phản hồi trực tiếp dưới từng ô.">
+  <title>Bài 17 — Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang">
+    <form class="thedk" id="form-dang-ky" novalidate aria-labelledby="tieu-de-dang-ky">
+      <h1 class="tieu-de" id="tieu-de-dang-ky">Đăng ký tài khoản</h1>
+      <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+      <div class="nhom-truong">
+        <label class="nhan" for="ho-ten">Họ và tên</label>
+        <input
+          class="o-nhap"
+          id="ho-ten"
+          name="hoTen"
+          type="text"
+          placeholder="Nguyễn Văn An"
+          autocomplete="name"
+          required
+          minlength="2"
+          maxlength="80"
+          aria-describedby="tb-ho-ten"
+        >
+        <div class="tb" id="tb-ho-ten" aria-live="polite"></div>
+      </div>
+
+      <div class="nhom-truong">
+        <label class="nhan" for="email">Email</label>
+        <input
+          class="o-nhap"
+          id="email"
+          name="email"
+          type="email"
+          placeholder="an.nv@tlu.edu.vn"
+          autocomplete="email"
+          inputmode="email"
+          spellcheck="false"
+          autocapitalize="off"
+          required
+          aria-describedby="tb-email"
+        >
+        <div class="tb" id="tb-email" aria-live="polite"></div>
+      </div>
+
+      <div class="nhom-truong">
+        <label class="nhan" for="mat-khau">Mật khẩu</label>
+        <input
+          class="o-nhap"
+          id="mat-khau"
+          name="matKhau"
+          type="password"
+          placeholder="Tối thiểu 6 ký tự"
+          autocomplete="new-password"
+          required
+          minlength="6"
+          maxlength="128"
+          aria-describedby="tb-mat-khau"
+        >
+        <div class="tb" id="tb-mat-khau" aria-live="polite"></div>
+      </div>
+
+      <div class="nhom-truong">
+        <label class="nhan" for="xac-nhan-mat-khau">Xác nhận mật khẩu</label>
+        <input
+          class="o-nhap"
+          id="xac-nhan-mat-khau"
+          name="xacNhanMatKhau"
+          type="password"
+          placeholder="Nhập lại mật khẩu"
+          autocomplete="new-password"
+          required
+          maxlength="128"
+          aria-describedby="tb-xac-nhan"
+        >
+        <div class="tb" id="tb-xac-nhan" aria-live="polite"></div>
+      </div>
+
+      <button class="nut-dang-ky" id="nut-dang-ky" type="submit">Đăng ký</button>
+      <p class="thanh-cong" id="thong-bao-thanh-cong" role="status" aria-live="polite" hidden></p>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
