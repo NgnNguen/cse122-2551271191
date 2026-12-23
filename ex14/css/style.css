@@ -89,3 +89,106 @@ header h1 {
   border-bottom: 1px solid var(--mau-vien);
 }
 
+/* ---------- Lưới 3 cột × 2 hàng ---------- */
+.luoi-ky-quan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--khoang-cach-luoi);
+  padding: 20px 24px;
+}
+
+/* ---------- Thẻ kỳ quan ---------- */
+.the {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: var(--bo-goc-the);
+  box-shadow: var(--bong-the);
+  transition: transform var(--thoi-gian-chuyen), box-shadow var(--thoi-gian-chuyen);
+}
+
+.the:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bong-the-hover);
+}
+
+.the img {
+  display: block;
+  width: 100%;
+  height: var(--cao-anh);
+  object-fit: cover;
+  background-color: #dce8dc;
+  border-bottom: 3px solid var(--mau-xanh-la);
+}
+
+.noi-dung-the {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+
+.the h3 {
+  margin: 0;
+  color: var(--mau-xanh-la);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.the p {
+  margin: 0;
+  color: var(--mau-chu-mo);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Thông báo khi tắt JavaScript ---------- */
+.thong-bao-js {
+  margin: 0;
+  padding: 16px 24px;
+  font-style: italic;
+  color: var(--mau-xanh-dam);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .luoi-ky-quan {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  .dan-nhap {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .luoi-ky-quan {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .thong-bao-js {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .the {
+    transition: none;
+  }
+
+  .the:hover {
+    transform: none;
+  }
+}
