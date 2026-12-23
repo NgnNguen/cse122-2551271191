@@ -1,0 +1,99 @@
+/* ============================================================
+   Bài 15 — Ứng dụng Máy tính bỏ túi đơn giản (Calculator)
+   Toàn bộ giao diện: nền trang, vỏ máy tính, màn hình 2 dòng,
+   bàn phím lưới 4 cột × 5 hàng và responsive
+   ============================================================ */
+
+:root {
+  /* Bảng màu vỏ & màn hình */
+  --mau-vo: #111827;
+  --mau-man-hinh: #022c22;
+  --mau-chu-man-hinh: #4ade80;
+
+  /* Bảng màu các nhóm nút */
+  --mau-nut-so: #25313f;
+  --mau-nut-toan-tu: #0d6efd;
+  --mau-nut-xoa: #dc2626;
+  --mau-nut-bang: #16a34a;
+  --mau-chu-nut: #f8fafc;
+
+  /* Nền trang */
+  --mau-nen-tren: #eef2ff;
+  --mau-nen-duoi: #e2e8f0;
+  --mau-diem-sang: #dbeafe;
+
+  /* Kích thước & bố cục */
+  --rong-may-tinh: 320px;
+  --bo-goc-vo: 16px;
+  --bo-goc-man-hinh: 10px;
+  --bo-goc-nut: 10px;
+  --khoang-cach-nut: 10px;
+  --cao-nut: 56px;
+
+  /* Kiểu chữ */
+  --phong-chu: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --phong-chu-so: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Hiệu ứng */
+  --bong-vo: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --thoi-gian-chuyen: 0.12s ease;
+}
+
+/* ---------- Nền trang & khung chính ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: var(--phong-chu);
+  color: var(--mau-chu-nut);
+  background-color: var(--mau-nen-duoi);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(219, 234, 254, 0.95) 0%, rgba(219, 234, 254, 0) 52%),
+    radial-gradient(circle at 84% 88%, rgba(224, 231, 255, 0.95) 0%, rgba(224, 231, 255, 0) 55%),
+    linear-gradient(135deg, var(--mau-nen-tren) 0%, var(--mau-nen-duoi) 100%);
+  background-attachment: fixed;
+}
+
+.trang {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tiêu đề chỉ dành cho trình đọc màn hình */
+.tieu-de-an {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Vỏ máy tính ---------- */
+.maytinh {
+  width: var(--rong-may-tinh);
+  max-width: 100%;
+  padding: 18px;
+  background-color: var(--mau-vo);
+  border-radius: var(--bo-goc-vo);
+  box-shadow: var(--bong-vo);
+}
+
